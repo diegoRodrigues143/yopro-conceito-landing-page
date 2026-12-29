@@ -3,6 +3,8 @@
 > **Projeto demonstrativo de portfólio, independente e não oficial.** Sem vínculo com a YoPRO ou a Danone.
 > O nome pertence aos seus donos. Nada é vendido e nenhum dado é enviado. Site oficial: [yopro.com.br](https://www.yopro.com.br).
 
+**Demonstração online:** https://yopro-conceito-landing-page.vercel.app
+
 A página é um treino. Cada animação tem o motivo de um exercício:
 
 | Momento | O que acontece |
