@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YoPRO: mais uma | conceito não oficial</title>
+  <meta name="description" content="Conceito independente de landing page para YoPRO: uma página que treina junto, com embalagem em 3D, ficha de treino e cronômetro de descanso." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#b5121b" />
+  <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="pular" href="#sabores">Pular para os sabores</a>
+  <canvas id="palco" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="YoPRO, voltar ao início">YoPRO</a>
+    <nav aria-label="Seções">
+      <a href="#carga">Proteína</a><a href="#sabores">Sabores</a><a href="#ficha">Ficha</a><a href="#descanso">Descanso</a>
+    </nav>
+    <p class="placar" aria-live="polite"><span id="reps">0</span> <span id="reps-nome">repetições</span></p>
+  </header>
+
+  <main>
+    <section id="inicio" class="levanta" data-fundo="#b5121b" data-tinta="#fff">
+      <h1 class="so-leitor">YoPRO: mais uma repetição</h1>
+      <p class="levanta-lado">Quinze gramas de proteína.<br />O resto do peso é com você.</p>
+      <div class="caixa" data-caixa data-giro="-0.42" data-tomba="0.02"></div>
+      <div class="peso" data-frases="MAIS UMA|OUTRA|AGORA VAI|MENTIRA" aria-hidden="true"></div>
+      <div class="levanta-pe">
+        <button class="segurar" type="button"><i></i><span>Segure para levantar</span></button>
+        <p>ou aperte a barra de espaço</p>
+      </div>
+    </section>
+
+    <section id="foco" class="longa" data-fundo="#0c0a0a" data-tinta="#fff" style="--alt:420">
+      <div class="presa">
+        <div class="caixa" data-caixa data-giro="0.35"></div>
+        <p class="palavra barulho" aria-hidden="true"><span>Baru</span><span>lho</span></p>
+        <h2 class="palavra foco" aria-label="Foco"><span>Fo</span><span>co</span></h2>
+        <p class="foco-texto">O treino começa quando o resto fica quieto.</p>
+        <ul class="avisos" aria-label="Distrações que somem com a rolagem"></ul>
+      </div>
+    </section>
+
+    <section id="carga" class="longa" data-fundo="#0c0a0a" data-tinta="#fff" style="--alt:460">
+      <div class="presa">
+        <p class="gramas" aria-hidden="true"><span id="gramas">0</span><small>g</small></p>
+        <div class="caixa" data-caixa data-barra data-giro="-0.3"></div>
+        <div class="carga-textos">
+          <div data-de="0" data-ate=".3"><h2>Pequeno.<br />Aguenta muito.</h2><p>Role para carregar a barra.</p></div>
+          <div data-de=".3" data-ate=".68"><h2>15 g de proteína por embalagem</h2><p>Whey e caseína, com zero lactose e zero adição de açúcares.*</p></div>
+          <div data-de=".68" data-ate="1.1"><h2>23 g para o dia pesado</h2><p>A versão com mais proteína, nos sabores chocolate e milkshake de baunilha.</p></div>
+        </div>
+        <p class="nota">*Contém açúcares próprios dos ingredientes.</p>
+      </div>
+    </section>
+
+    <section id="sabores" data-fundo="#e8505f" data-tinta="#120c0c">
+      <h2 class="so-leitor">Sabores</h2>
+      <p id="sabor-nome" class="sabor-nome" aria-live="polite"></p>
+      <div class="caixa girar" data-caixa data-gira data-giro="0"></div>
+      <p class="dica-girar">Arraste para girar.<br />A cada volta, outro sabor.</p>
+      <div class="sabor-pe">
+        <p id="sabor-info" class="sabor-info"></p>
+        <div id="sabor-lista" class="sabor-lista" role="group" aria-label="Escolha o sabor"></div>
+      </div>
+    </section>
+
+    <section id="madrugada" data-fundo="#0c0a0a" data-tinta="#fff">
+      <div class="presa">
+        <picture class="olho"><source media="(max-width: 699px)" srcset="/fotos/agacho.jpg" /><img src="/fotos/terra.jpg" alt="Atleta segurando a barra carregada no chão, prestes a levantar, em uma academia vazia" loading="lazy" /></picture>
+        <h2>Segunda, 6h10.<br />Ninguém filmou.</h2>
+      </div>
+    </section>
+
+    <section id="ficha" data-fundo="#ececee" data-tinta="#120c0c">
+      <div class="ficha-lado">
+        <h2>Monte sua ficha</h2>
+        <p>Três toques e a semana fica no papel, como a da parede da academia.</p>
+        <fieldset><legend>O que você quer treinar?</legend><div id="op-foco" class="opcoes"></div></fieldset>
+        <fieldset><legend>Em quais dias?</legend><div id="op-dias" class="opcoes dias"></div></fieldset>
+        <fieldset><legend>Que horas?</legend><div id="op-hora" class="opcoes"></div></fieldset>
+        <button id="copiar" class="botao" type="button">Copiar ficha</button>
+      </div>
+      <div class="papel-area"><article id="papel" class="papel" aria-live="polite"></article></div>
+    </section>
+
+    <section id="descanso" data-fundo="#0c0a0a" data-tinta="#fff">
+      <div class="relogio">
+        <img src="/fotos/descanso.jpg" alt="Atleta sentado no banco com a toalha sobre a cabeça, descansando entre séries" loading="lazy" width="896" height="1120" />
+        <div class="relogio-frente">
+          <p id="tempo" class="tempo" role="timer">60</p>
+          <div class="opcoes" id="op-tempo"></div>
+          <button id="iniciar" class="botao claro" type="button">Começar descanso</button>
+        </div>
+      </div>
+      <div class="duvidas">
+        <h2>Enquanto você respira</h2>
+        <details open><summary>Tem whey?</summary><p>Tem. As proteínas são whey e caseína, as duas que já existem no leite, com os nove aminoácidos essenciais.</p></details>
+        <details><summary>Precisa de geladeira?</summary><p>A bebida láctea UHT fechada pode ficar fora da geladeira. Cabe na mochila e espera o fim do treino.</p></details>
+        <details><summary>Antes ou depois do treino?</summary><p>O mais importante é distribuir a proteína ao longo do dia. Encaixe onde a sua rotina deixa um buraco.</p></details>
+        <details><summary>Dá para tomar todo dia?</summary><p>Para pessoas saudáveis não há restrição, dentro de uma alimentação equilibrada. Na dúvida, fale com um nutricionista.</p></details>
+        <p class="nota">Respostas resumidas das perguntas frequentes do site oficial da marca, consultadas em dezembro de 2026.</p>
+      </div>
+    </section>
+
+    <section id="ultima" class="levanta" data-fundo="#b5121b" data-tinta="#fff">
+      <h2 class="so-leitor">A última repetição</h2>
+      <p class="levanta-lado">Você chegou até aqui.<br />Falta uma.</p>
+      <div class="caixa" data-caixa data-giro="0.4"></div>
+      <div class="peso" data-frases="A FINAL|FEITO" aria-hidden="true"></div>
+      <div class="levanta-pe">
+        <button class="segurar" type="button"><i></i><span>Segure a última</span></button>
+        <a class="botao claro" href="https://www.yopro.com.br/produtos/" target="_blank" rel="noopener">Ver no site oficial</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Conceito independente de portfólio.</strong> Não é o site da YoPRO nem tem vínculo com a Danone. O nome pertence aos seus donos. A embalagem em 3D foi desenhada para este estudo e as fotos foram geradas por computador. Nada é vendido aqui.</p>
+    <p>Concepção e desenvolvimento: DR Digital Studio</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
